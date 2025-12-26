@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Chemistry Mock Test - Part 7</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f1f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #004d40, #00796b); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #004d40; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f2f1; border-color: #004d40; }
+        #submit-btn { width: 100%; padding: 15px; background: #004d40; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #004d40; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #004d40; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Chemistry Paper-2: Part 7</h1>
+        <p>Chemistry in Daily Life (నిత్య జీవితంలో రసాయన శాస్త్రం) - Bilingual Test</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which of the following is a natural polymer? | క్రింది వాటిలో సహజ పాలిమర్ ఏది?", options: ["Nylon | నైలాన్", "Rayon | రేయాన్", "Cellulose | సెల్యులోజ్", "PVC | పి.వి.సి"], correct: 2 },
+        { q: "2. The raw material used for making soap is: | సబ్బు తయారీలో వాడే ముడి పదార్థం ఏది?", options: ["Animal fat/Oil | జంతు కొవ్వు లేదా నూనె", "Sand | ఇసుక", "Coal | బొగ్గు", "Iron | ఇనుము"], correct: 0 },
+        { q: "3. Synthetic fibers are also known as: | కృత్రిమ పోగులను (Synthetic fibers) ఏమని పిలుస్తారు?", options: ["Natural fibers | సహజ పోగులు", "Man-made fibers | మానవ నిర్మిత పోగులు", "Plant fibers | వృక్ష పోగులు", "Animal fibers | జంతు పోగులు"], correct: 1 },
+        { q: "4. Plastics that can be softened by heating are called: | వేడి చేసినప్పుడు మెత్తబడే ప్లాస్టిక్ లను ఏమంటారు?", options: ["Thermosetting plastics | థర్మోసెట్టింగ్ ప్లాస్టిక్స్", "Thermoplastics | థర్మోప్లాస్టిక్స్", "Hard plastics | కఠిన ప్లాస్టిక్స్", "Elastic | స్థితిస్థాపక"], correct: 1 },
+        { q: "5. 'Teflon' is used in: | 'టెఫ్లాన్' ను ఎక్కడ ఉపయోగిస్తారు?", options: ["Making tires | టైర్ల తయారీలో", "Non-stick cookware | నాన్-స్టిక్ పాత్రల తయారీలో", "Making glass | గాజు తయారీలో", "Making paper | కాగితం తయారీలో"], correct: 1 },
+        { q: "6. Which gas is used as a fuel in cars and buses to reduce pollution? | కాలుష్యాన్ని తగ్గించడానికి కార్లలో వాడే వాయువు ఏది?", options: ["LPG | ఎల్.పి.జి", "CNG | సి.ఎన్.జి", "Oxygen | ఆక్సిజన్", "Hydrogen | హైడ్రోజన్"], correct: 1 },
+        { q: "7. The main component of Cement is: | సిమెంట్ లో ఉండే ప్రధాన భాగం ఏది?", options: ["Gypsum | జిప్సం", "Calcium Silicate | కాల్షియం సిలికేట్", "Magnesium | మెగ్నీషియం", "Iron | ఇనుము"], correct: 1 },
+        { q: "8. Bakelite is an example of: | బేకలైట్ దేనికి ఉదాహరణ?", options: ["Thermoplastic | థర్మోప్లాస్టిక్", "Thermosetting plastic | థర్మోసెట్టింగ్ ప్లాస్టిక్", "Natural polymer | సహజ పాలిమర్", "Fiber | పోగు"], correct: 1 },
+        { q: "9. Vulcanization of rubber involves heating it with: | రబ్బరు వల్కనీకరణం లో దేనితో కలిపి వేడి చేస్తారు?", options: ["Carbon | కార్బన్", "Sulphur | గంధకం (సల్ఫర్)", "Nitrogen | నైట్రోజన్", "Oxygen | ఆక్సిజన్"], correct: 1 },
+        { q: "10. Medicines used to kill or stop the growth of bacteria are: | బాక్టీరియాను చంపే ఔషధాలను ఏమంటారు?", options: ["Analgesics | అనాల్జెసిక్స్", "Antacids | ఆమ్లహారిణిలు", "Antibiotics | యాంటీబయాటిక్స్", "Antiseptics | యాంటీసెప్టిక్స్"], correct: 2 },
+        { q: "11. 'Artificial Silk' is another name for: | 'కృత్రిమ పట్టు' అని దేనిని పిలుస్తారు?", options: ["Nylon | నైలాన్", "Polyester | పాలిస్టర్", "Rayon | రేయాన్", "Cotton | పత్తి"], correct: 2 },
+        { q: "12. Glass is a: | గాజు అనేది ఒక:", options: ["Crystalline solid | స్పటిక ఘనం", "Supercooled liquid | అతిశీతలీకరణం చెందిన ద్రవం", "Gas | వాయువు", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "13. Antacids are used to treat: | ఆమ్లహారిణిలను (Antacids) దేనికి ఉపయోగిస్తారు?", options: ["Headache | తలనొప్పి", "Acidity | ఎసిడిటీ (కడుపులో మంట)", "Fever | జ్వరం", "Wounds | గాయాలు"], correct: 1 },
+        { q: "14. LPG is a mixture of: | ఎల్.పి.జి వేటి మిశ్రమం?", options: ["Methane & Ethane | మీథేన్ మరియు ఈథేన్", "Butane & Propane | బ్యూటెన్ మరియు ప్రొపేన్", "Hydrogen & Oxygen | హైడ్రోజన్ మరియు ఆక్సిజన్", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "15. Which of the following is biodegradable? | క్రింది వాటిలో జీవ విచ్ఛిన్నం చెందేది ఏది?", options: ["Plastic bag | ప్లాస్టిక్ సంచి", "Aluminum can | అల్యూమినియం క్యాన్", "Paper | కాగితం", "Glass bottle | గాజు సీసా"], correct: 2 },
+        { q: "16. Saponification is the process of making: | సాపోనిఫికేషన్ అనేది దేనిని తయారుచేసే ప్రక్రియ?", options: ["Sugar | చక్కెర", "Soap | సబ్బు", "Glass | గాజు", "Plastic | ప్లాస్టిక్"], correct: 1 },
+        { q: "17. Anesthetics are used to: | అనస్థెటిక్స్ (మత్తు మందులు) దేనికోసం వాడతారు?", options: ["Reduce fever | జ్వరం తగ్గించడానికి", "Cause insensibility to pain | నొప్పి తెలియకుండా చేయడానికి", "Kill bacteria | బాక్టీరియాను చంపడానికి", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "18. Which fuel has the highest calorific value? | ఏ ఇంధనానికి అత్యధిక క్యాలరీ విలువ ఉంటుంది?", options: ["Coal | బొగ్గు", "Petrol | పెట్రోల్", "Hydrogen | హైడ్రోజన్", "LPG | ఎల్.పి.జి"], correct: 2 },
+        { q: "19. Rayon is obtained from: | రేయాన్ దేని నుండి లభిస్తుంది?", options: ["Petrochemicals | పెట్రో కెమికల్స్", "Wood pulp | కర్ర గుజ్జు", "Wool | ఉన్ని", "Silk | పట్టు"], correct: 1 },
+        { q: "20. Main component of Glass is: | గాజులో ఉండే ప్రధాన భాగం ఏది?", options: ["Silica (Sand) | సిలికా (ఇసుక)", "Sodium | సోడియం", "Iron | ఇనుము", "Carbon | కార్బన్"], correct: 0 },
+        { q: "21. Analgesics are used to: | అనాల్జెసిక్స్ దేనికోసం ఉపయోగిస్తారు?", options: ["Reduce pain | నొప్పి తగ్గించడానికి", "Cure infection | ఇన్ఫెక్షన్ తగ్గించడానికి", "Clean wounds | గాయాలు శుభ్రం చేయడానికి", "None | ఏదీ కాదు"], correct: 0 },
+        { q: "22. The process of burning in the presence of oxygen is: | ఆక్సిజన్ సమక్షంలో మండే ప్రక్రియను ఏమంటారు?", options: ["Evaporation | బాష్పీభవనం", "Combustion | దహనం", "Distillation | స్వేదనం", "Fermentation | కిణ్వ ప్రక్రియ"], correct: 1 },
+        { q: "23. PVC stands for: | పి.వి.సి అనగా పూర్తి రూపం:", options: ["Poly Vinyl Chloride | పాలి వినైల్ క్లోరైడ్", "Pure Vinyl Carbon | ప్యూర్ వినైల్ కార్బన్", "Poly Vanadium Carbon | పాలి వనాడియం కార్బన్", "None | ఏదీ కాదు"], correct: 0 },
+        { q: "24. Which chemical is used to purify water? | నీటిని శుద్ధి చేయడానికి ఏ రసాయనాన్ని వాడతారు?", options: ["Sodium | సోడియం", "Chlorine | క్లోరిన్", "Iron | ఇనుము", "Potassium | పొటాషియం"], correct: 1 },
+        { q: "25. Hard water does not form lather with soap due to: | కఠిన జలం సబ్బుతో నురగను ఎందుకు ఇవ్వదు?", options: ["Presence of salts | లవణాల ఉనికి వల్ల", "Low temperature | అల్ప ఉష్ణోగ్రత వల్ల", "Lack of oxygen | ఆక్సిజన్ లేకపోవడం వల్ల", "None | ఏదీ కాదు"], correct: 0 },
+        { q: "26. Detergents are better than soaps because: | సబ్బుల కంటే డిటర్జెంట్లు ఎందుకు మంచివి?", options: ["They are cheaper | అవి చౌకైనవి", "They work in hard water | అవి కఠిన జలంలో కూడా పనిచేస్తాయి", "They smell better | మంచి వాసన ఇస్తాయి", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "27. Fire extinguishers release which gas? | అగ్నిమాపక యంత్రాలు ఏ వాయువును విడుదల చేస్తాయి?", options: ["Oxygen | ఆక్సిజన్", "Carbon dioxide | కార్బన్ డై ఆక్సైడ్", "Nitrogen | నైట్రోజన్", "Hydrogen | హైడ్రోజన్"], correct: 1 },
+        { q: "28. Paracetamol is an example of: | పారాసెటమాల్ దేనికి ఉదాహరణ?", options: ["Antacid | ఆమ్లహారిణి", "Antipyretic | జ్వరం తగ్గించే మందు", "Antibiotic | యాంటీబయాటిక్", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "29. Nylon-6,6 is a: | నైలాన్-6,6 అనేది ఒక:", options: ["Natural polymer | సహజ పాలిమర్", "Synthetic polymer | కృత్రిమ పాలిమర్", "Metal | లోహం", "Gas | వాయువు"], correct: 1 },
+        { q: "30. The head of a matchstick contains: | అగ్గిపుల్ల తల భాగంలో ఏముంటుంది?", options: ["White Phosphorus | తెల్ల భాస్వరం", "Antimony trisulphide | యాంటిమోనీ ట్రైసల్ఫైడ్", "Potassium chlorate | పొటాషియం క్లోరేట్", "Both B and C | B మరియు C రెండూ"], correct: 3 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
